@@ -1,219 +1,249 @@
-# Cloud Video Rendering Job Scheduler
+# 🎬 Cloud Video Rendering Job Scheduler
 
-## Overview
-
-The Cloud Video Rendering Job Scheduler is a C++ console-based application that simulates the core operations of a cloud rendering farm. The system demonstrates the practical implementation of Data Structures and Algorithms (DSA) for managing assets, rendering queues, servers, workload balancing, network routing, and rollback operations.
-
-This project was developed as a DSA Case Study to showcase how various data structures can be applied to solve real-world cloud computing and video rendering challenges.
+A Data Structures and Algorithms (DSA) based C++ application that simulates a cloud rendering farm for managing video rendering jobs, rendering assets, server resources, workload distribution, and rendering dependencies.
 
 ---
 
-# Problem Statement
+## 📖 Overview
 
-Large video production studios use distributed render farms to process thousands of rendering tasks. Efficient management of assets, rendering queues, server allocation, and workload distribution is essential for minimizing rendering time and maximizing hardware utilization.
+Modern cloud rendering platforms process thousands of rendering tasks daily. Efficient scheduling and resource management are critical for reducing rendering time and maximizing server utilization.
 
-The system should provide:
+The Cloud Video Rendering Job Scheduler demonstrates how various data structures and algorithms can be used to solve real-world cloud rendering challenges such as:
 
-* Disk-optimized asset management
-* Reliable rollback of lighting changes
-* Sequential frame processing
-* Fast server identification
-* Priority-based frame handling
-* Network-aware asset transfer
-* Balanced workload distribution
+* Asset management
+* Frame scheduling
+* Server tracking
+* Rollback operations
+* Workload balancing
+* Network routing
+* Priority-based execution
 
 ---
 
-# Features
+## 🎯 Objectives
 
-## 1. Asset Directory Management
+* Maintain a disk-optimized asset directory.
+* Schedule rendering jobs efficiently.
+* Support sequential frame rendering queues.
+* Enable quick rendering server identification.
+* Maintain reliable rollback for lighting configurations.
+* Optimize rendering task execution.
+* Demonstrate practical applications of Data Structures and Algorithms.
 
-Stores and organizes video rendering assets.
+---
 
-Operations:
+## 🏗️ System Architecture
+
+```text
+                 Cloud Video Rendering Job Scheduler
+                                │
+ ┌─────────────────────────────────────────────────────────┐
+ │                    Core Components                      │
+ └─────────────────────────────────────────────────────────┘
+
+        ┌──────────────┐
+        │ Asset Manager│
+        └──────┬───────┘
+               │
+             Map
+
+        ┌──────────────┐
+        │ Undo System  │
+        └──────┬───────┘
+               │
+             Stack
+
+        ┌──────────────┐
+        │ Render Queue │
+        └──────┬───────┘
+               │
+             Queue
+
+        ┌──────────────┐
+        │ Server Lookup│
+        └──────┬───────┘
+               │
+         Unordered Map
+
+        ┌──────────────┐
+        │ Job Priority │
+        └──────┬───────┘
+               │
+        Priority Queue
+
+        ┌──────────────┐
+        │ Render Graph │
+        └──────┬───────┘
+               │
+       Dijkstra Algorithm
+
+        ┌──────────────┐
+        │ Load Balancer│
+        └──────┬───────┘
+               │
+            Min Heap
+```
+
+---
+
+## 🚀 Features
+
+### 📂 Asset Directory Management
+
+Stores rendering assets and organizes them efficiently.
+
+**Operations**
 
 * Add Asset
-* Display Asset Directory
+* Display Assets
 
-Data Structure Used:
+**DSA Used**
 
-* `map<string, Asset>`
-
-Purpose:
-
-* Maintains assets in sorted order.
-* Enables efficient insertion and retrieval.
+* `map`
 
 ---
 
-## 2. Lighting Rollback System
+### 💡 Lighting Rollback System
 
-Tracks lighting configuration changes and supports undo functionality.
+Stores previous lighting configurations and supports undo operations.
 
-Operations:
+**Operations**
 
-* Save Lighting Change
-* Undo Previous Change
+* Save Lighting State
+* Undo Lighting Change
 
-Data Structure Used:
+**DSA Used**
 
-* `stack<string>`
-
-Purpose:
-
-* Follows Last-In-First-Out (LIFO) behavior.
-* Allows reliable rollback of recent modifications.
+* `stack`
 
 ---
 
-## 3. Frame Rendering Queue
+### 🎞️ Frame Rendering Queue
 
-Manages frames waiting for rendering.
+Maintains sequential rendering order.
 
-Operations:
+**Operations**
 
 * Add Frame
 * Process Frame
 
-Data Structure Used:
+**DSA Used**
 
-* `queue<int>`
-
-Purpose:
-
-* Processes frames in First-In-First-Out (FIFO) order.
+* `queue`
 
 ---
 
-## 4. Server Directory
+### 🖥️ Server Management
 
-Stores render servers and enables quick lookup.
+Provides fast server registration and lookup.
 
-Operations:
+**Operations**
 
-* Register Server
-* Find Server by ID
+* Add Server
+* Find Server
 
-Data Structure Used:
+**DSA Used**
 
-* `unordered_map<int,string>`
-
-Purpose:
-
-* Provides average O(1) lookup performance.
+* `unordered_map`
 
 ---
 
-## 5. Complexity-Based Frame Scheduling
+### ⚡ Complexity-Based Frame Scheduling
 
 Processes the most computationally expensive frames first.
 
-Operations:
+**Operations**
 
-* Add Frame Complexity
+* Add Complexity Frame
 * Process Highest Complexity Frame
 
-Data Structure Used:
+**DSA Used**
 
-* `priority_queue<Frame>`
-
-Purpose:
-
-* Automatically prioritizes frames based on complexity.
+* `priority_queue`
 
 ---
 
-## 6. Render Farm Network Routing
+### 🌐 Render Farm Network
 
-Represents connections between render nodes and calculates optimal transfer routes.
+Represents rendering nodes and transfer paths.
 
-Operations:
+**Operations**
 
-* Show Render Farm Network
-* Find Fastest Asset Transfer Route
+* Display Network Topology
+* Find Fastest Asset Transfer
 
-Data Structures Used:
+**DSA Used**
 
 * Graph (Adjacency List)
 * Priority Queue
 
-Algorithm Used:
+**Algorithm**
 
-* Dijkstra's Shortest Path Algorithm
-
-Purpose:
-
-* Determines minimum transfer time between nodes.
+* Dijkstra's Shortest Path
 
 ---
 
-## 7. Workload Balancing System
+### ⚖️ Workload Coordinator
 
-Distributes jobs among workers based on current load.
+Assigns jobs to the least-loaded worker.
 
-Operations:
+**Operations**
 
-* Assign Rendering Job
+* Assign Workload
 
-Data Structure Used:
+**DSA Used**
 
-* Min Heap (Priority Queue)
-
-Purpose:
-
-* Selects the least-loaded worker.
-* Maintains balanced workload distribution.
+* Min Heap
 
 ---
 
-# Data Structures Used
+## 📚 Data Structures Implemented
 
-| Data Structure | Application           |
-| -------------- | --------------------- |
-| Map            | Asset Directory       |
-| Stack          | Lighting Rollback     |
-| Queue          | Frame Rendering Queue |
-| Unordered Map  | Server Lookup         |
-| Priority Queue | Complexity Scheduling |
-| Graph          | Render Farm Network   |
-| Min Heap       | Workload Balancing    |
-| Vector         | Graph Adjacency List  |
+| Data Structure | Application            |
+| -------------- | ---------------------- |
+| Map            | Asset Directory        |
+| Stack          | Lighting Rollback      |
+| Queue          | Frame Scheduling       |
+| Unordered Map  | Server Lookup          |
+| Priority Queue | Complexity Scheduling  |
+| Graph          | Render Farm Network    |
+| Min Heap       | Workload Balancing     |
+| Vector         | Adjacency List Storage |
 
 ---
 
-# Algorithms Used
+## 🧠 Algorithms Used
 
-## Dijkstra's Algorithm
+### Dijkstra's Algorithm
 
-Used to determine the fastest asset transfer path between render farm nodes.
+Finds the shortest transfer path between rendering nodes.
 
-Time Complexity:
+**Complexity**
+
 O((V + E) log V)
 
----
-
-## Heap-Based Scheduling
+### Heap-Based Scheduling
 
 Used for:
 
-* Frame complexity prioritization
+* Complexity frame scheduling
 * Worker workload balancing
 
-Time Complexity:
+**Complexity**
+
 O(log n)
 
+### Hash-Based Searching
+
+Used for server lookup.
+
+**Complexity**
+
+O(1) Average
+
 ---
 
-## Hash-Based Searching
-
-Used in server lookup.
-
-Time Complexity:
-Average O(1)
-
----
-
-# Menu Operations
+## 📋 Menu Operations
 
 ```text
 1. Add Asset
@@ -232,99 +262,99 @@ Average O(1)
 0. Exit
 ```
 
-# Project Architecture
+---
 
-```text
-Cloud Video Rendering Job Scheduler
-│
-├── Asset Directory
-│     └── Map
-│
-├── Lighting Undo System
-│     └── Stack
-│
-├── Render Queue
-│     └── Queue
-│
-├── Server Directory
-│     └── Unordered Map
-│
-├── Complexity Scheduler
-│     └── Priority Queue
-│
-├── Render Farm Graph
-│     └── Dijkstra Algorithm
-│
-└── Workload Coordinator
-      └── Min Heap
-```
+## ⏱️ Time Complexity Analysis
 
-# Time Complexity Analysis
+| Operation                  | Complexity       |
+| -------------------------- | ---------------- |
+| Add Asset                  | O(log n)         |
+| Display Assets             | O(n)             |
+| Lighting Change            | O(1)             |
+| Undo Lighting              | O(1)             |
+| Add Frame                  | O(1)             |
+| Process Frame              | O(1)             |
+| Add Server                 | O(1)             |
+| Find Server                | O(1)             |
+| Add Complexity Frame       | O(log n)         |
+| Process Highest Complexity | O(log n)         |
+| Assign Workload            | O(log n)         |
+| Dijkstra Shortest Path     | O((V + E) log V) |
 
-| Operation                  | Complexity     |
-| -------------------------- | -------------- |
-| Add Asset                  | O(log n)       |
-| Display Assets             | O(n)           |
-| Lighting Change            | O(1)           |
-| Undo Lighting              | O(1)           |
-| Add Frame                  | O(1)           |
-| Process Frame              | O(1)           |
-| Add Server                 | O(1) Average   |
-| Find Server                | O(1) Average   |
-| Add Complexity Frame       | O(log n)       |
-| Process Highest Complexity | O(log n)       |
-| Assign Job                 | O(log n)       |
-| Dijkstra Shortest Path     | O((V+E) log V) |
+---
 
-# Compilation
+## 🛠️ Technologies Used
 
-## Linux / macOS
+* C++
+* Standard Template Library (STL)
+* Object-Oriented Programming (OOP)
+* Data Structures & Algorithms
+
+---
+
+## ▶️ Compilation & Execution
+
+### Linux / macOS
 
 ```bash
 g++ main.cpp -o renderfarm
 ./renderfarm
 ```
 
-## Windows
+### Windows
 
 ```bash
 g++ main.cpp -o renderfarm.exe
 renderfarm.exe
 ```
 
-# Learning Outcomes
+---
+
+## 📈 Results
+
+The system successfully:
+
+* Manages rendering assets efficiently.
+* Processes rendering jobs sequentially.
+* Supports rollback functionality.
+* Provides instant server identification.
+* Prioritizes high-complexity rendering jobs.
+* Calculates optimal asset transfer paths.
+* Balances workloads among workers.
+* Demonstrates practical implementation of multiple DSA concepts.
+
+---
+
+## 🎓 Learning Outcomes
 
 This project demonstrates:
 
-* Practical implementation of STL containers
-* Queue-based scheduling systems
-* Stack-based rollback mechanisms
-* Hash table searching
-* Heap-based priority scheduling
-* Graph representation and traversal
-* Dijkstra's shortest path algorithm
-* Load balancing strategies
-* Object-Oriented Programming in C++
+* Real-world use of DSA concepts.
+* Efficient scheduling mechanisms.
+* Resource allocation strategies.
+* Graph-based routing algorithms.
+* Heap-based optimization.
+* STL container implementation.
+* Modular Object-Oriented Design.
 
-# Future Enhancements
+---
 
-* Multi-threaded rendering simulation
-* GPU resource allocation
-* Real-time monitoring dashboard
-* Database integration
-* Distributed render clusters
-* Cloud deployment support
-* Asset dependency management
-* Render job analytics
+## 🔮 Future Enhancements
 
-# Conclusion
+* Database Integration
+* Multi-User Support
+* Distributed Rendering Nodes
+* Real-Time Monitoring Dashboard
+* Cloud Deployment
+* GPU Resource Scheduling
+* Web-Based User Interface
 
-The Cloud Video Rendering Job Scheduler successfully models the core operations of a cloud rendering environment using efficient Data Structures and Algorithms. By integrating maps, stacks, queues, heaps, hash tables, and graph algorithms, the system achieves optimized scheduling, fast server lookup, reliable rollback functionality, and intelligent workload distribution.
+---
 
-# Author
+## 👨‍💻 Author
 
-Sarvesh Yadav
+**Sarvesh Yadav**
+B.Tech – School of Future Tech
+ITM Skills University
 
-DSA Case Study Project
-
-Cloud Video Rendering Job Scheduler
+---
